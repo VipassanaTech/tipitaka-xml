@@ -9,7 +9,7 @@ using Cst;
   DevaNormalize
 
   Normalizes the text of the Devanagari XML books in "deva master" after they
-  have been corrected: en dash for --, double danda, ellipsis for ..., the
+  have been corrected: en dash for -- and ---, double danda, ellipsis for ..., the
   abbreviation sign after a letter, and ZWJ in eleven conjuncts (the rules are
   in DevaNormalization.cs). Correctors do not need to type any of these.
 

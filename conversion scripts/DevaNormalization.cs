@@ -51,6 +51,10 @@ namespace Cst
 
         private static string NormalizeText(string s)
         {
+            // three hyphens to an en dash, before the two-hyphen rule (which would leave
+            // "\u2013-" for them, as Pitaka2Xml did in 2007)
+            s = s.Replace("---", "\u2013");
+
             // two hyphens to an en dash
             s = s.Replace("--", "\u2013");
 
