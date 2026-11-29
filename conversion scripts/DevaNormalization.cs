@@ -58,6 +58,9 @@ namespace Cst
             // two hyphens to an en dash
             s = s.Replace("--", "\u2013");
 
+            // an en dash followed by a hyphen, left by Pitaka2Xml for three hyphens, to an en dash
+            s = s.Replace("\u2013-", "\u2013");
+
             // two dandas to the Devanagari double danda character
             s = s.Replace("\u0964\u0964", "\u0965");
 
