@@ -51,8 +51,15 @@ namespace Cst
 
         private static string NormalizeText(string s)
         {
+            // three hyphens to an en dash, before the two-hyphen rule (which would leave
+            // "\u2013-" for them, as Pitaka2Xml did in 2007)
+            s = s.Replace("---", "\u2013");
+
             // two hyphens to an en dash
             s = s.Replace("--", "\u2013");
+
+            // an en dash followed by a hyphen, left by Pitaka2Xml for three hyphens, to an en dash
+            s = s.Replace("\u2013-", "\u2013");
 
             // two dandas to the Devanagari double danda character
             s = s.Replace("\u0964\u0964", "\u0965");
