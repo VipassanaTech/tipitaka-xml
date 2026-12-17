@@ -21,10 +21,10 @@
   after it has two entries in the .toc.xml, so both leaves are kept and open
   the same file.
 
-  Books in excludedBooks have no node in the tree and none is made for them:
-  e1216n is still being edited and should not be found from the tree yet.
-  Any other book with no leaf in the tree is an error, since where its folder
-  belongs is a decision for a person.
+  Books in excludedBooks have no node in the tree and none is made for them,
+  such as a book that is still being edited and should not be found from the
+  tree yet (none at present). Any other book with no leaf in the tree is an
+  error, since where its folder belongs is a decision for a person.
 
   The other scripts' trees have the same nodes, ids and files as the
   Devanagari tree; only the titles differ. They are made from the Devanagari
@@ -247,7 +247,7 @@ namespace DevaTree
     class Updater
     {
         // Books that are deliberately not in the tree.
-        private static readonly HashSet<string> excludedBooks = new HashSet<string> { "e1216n.nrf" };
+        private static readonly HashSet<string> excludedBooks = new HashSet<string>();
 
         private object tree;
         private Dictionary<string, List<TocEntry>> tocs;
