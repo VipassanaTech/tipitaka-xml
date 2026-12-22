@@ -232,33 +232,32 @@ namespace VRI.CSCD.Conversion
             mya = mya.Replace("\x1039\x101D", "\x103D");
             mya = mya.Replace("\x1039\x101F", "\x103E");
 
-            // use tall aa after ddh, both in vowels o and aa
-            mya = mya.Replace("\x1012\x1039\x1013\x1031\x102C", "\x1012\x1039\x1013\x1031\x102B");
-            mya = mya.Replace("\x1012\x1039\x1013\x102C", "\x1012\x1039\x1013\x102B");
-
-            // use tall aa after kh, both in vowels o and aa
-            mya = mya.Replace("\x1001\x1031\x102C", "\x1001\x1031\x102B");
-            mya = mya.Replace("\x1001\x102C", "\x1001\x102B");
-
-            // use tall aa after g, both in vowels o and aa
-            mya = mya.Replace("\x1002\x1031\x102C", "\x1002\x1031\x102B");
-            mya = mya.Replace("\x1002\x102C", "\x1002\x102B");
-
-            // use tall aa after p, both in vowels o and aa
-            mya = mya.Replace("\x1015\x1031\x102C", "\x1015\x1031\x102B");
-            mya = mya.Replace("\x1015\x102C", "\x1015\x102B");
-
-            // use tall aa after v, both in vowels o and aa
-            mya = mya.Replace("\x101D\x1031\x102C", "\x101D\x1031\x102B");
-            mya = mya.Replace("\x101D\x102C", "\x101D\x102B");
-
             // use great sa for ssa
             mya = mya.Replace("\x101E\x1039\x101E", "\x103F");
 
             // fix the rendering of n overdot, adding asat / killer
             mya = mya.Replace("\x1004\x1039", "\x1004\x103A\x1039");
 
+            // use tall aa, in vowels o and aa, where the letter that governs it is kh, g, n overdot, d, p or v:
+            // the letter itself; in a stack, the consonant directly above the bottom one (k+kh and m+p short,
+            // d+d and p+ph tall); under kinzi, the consonant below the mark. Medial wa and ha are skipped
+            // (dv, khv, vh tall); medial ya and ra keep it short. Follows a study of the printed Sixth Synod
+            // edition (issue #3432).
+            // Runs after the kinzi asat above, which tells kinzi from a stack.
+            mya = tallAa.Replace(mya, new MatchEvaluator(TallAa));
+
             return mya;
+        }
+
+        private static readonly Regex tallAa = new Regex(
+            "(?:(?<!\x1039)[\x1001\x1002\x1004\x1012\x1015\x101D]" +
+            "|[\x1001\x1002\x1004\x1012\x1015\x101D]\x1039[\x1000-\x1021\x103F]" +
+            "|\x1004\x103A\x1039[\x1001\x1002\x1004\x1012\x1015\x101D])" +
+            "[\x103D\x103E]*\x1031?\x102C");
+
+        private static string TallAa(Match m)
+        {
+            return m.Value.Substring(0, m.Length - 1) + "\x102B";
         }
 
         public string ConvertDandas(string str)
