@@ -161,7 +161,7 @@ namespace VRI.CSCD.Conversion
             deva2Tibt['\x096F'] = '\x0F29';
 
             // zero-width joiners
-            deva2Tibt['\x200C'] = ""; // ZWNJ (ignore)
+            deva2Tibt['\x200C'] = '\x200C'; // ZWNJ: kept until the end of Convert() (fsnow/cst#1206)
             deva2Tibt['\x200D'] = ""; // ZWJ (ignore)
         }
 
@@ -219,6 +219,7 @@ namespace VRI.CSCD.Conversion
 
             // Iterate over all of the consonants, looking for tibetan halant + consonant.
             // Replace with the corresponding subjoined consonant (without halant)
+            // A ZWNJ after the halant blocks this, so there the halant stays visible (fsnow/cst#1206)
             for (int i = 0; i <= 39; i++)
             {
                 tib = tib.Replace(String.Concat("\x0F84", System.Convert.ToChar(0xF40 + i)),
@@ -234,7 +235,7 @@ namespace VRI.CSCD.Conversion
             tib = tib.Replace("\x0F61\x0FB7", "\x0F61\x0F84\x0F67"); //yha
             tib = tib.Replace("\x0F5D\x0FB7", "\x0F5D\x0F84\x0F67"); //vha
 
-            return tib;
+            return tib.Replace("\x200C", "");
         }
     }
 }

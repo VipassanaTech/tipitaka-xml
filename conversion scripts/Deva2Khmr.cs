@@ -206,6 +206,9 @@ namespace VRI.CSCD.Conversion
             // A visible halant (a virama with no consonant after it, skipping joiners) is the viriam,
             // not the subscript-forming coeng. (fsnow/cst #1048)
             devStr = Regex.Replace(devStr, "\x094D(?![\x200C\x200D]*[\x0915-\x0939])", "\x17D1");
+            // A virama + ZWNJ does not join: it is the viriam, not the coeng, before the next consonant.
+            // (fsnow/cst#1206)
+            devStr = devStr.Replace("\x094D\x200C", "\x17D1");
 
             StringBuilder sb = new StringBuilder();
             foreach (char c in devStr.ToCharArray())

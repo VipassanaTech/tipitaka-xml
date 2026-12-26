@@ -157,7 +157,7 @@ namespace VRI.CSCD.Conversion
             deva2Guru['\x096F'] = '\x0A6F';
 
             // zero-width joiners
-            deva2Guru['\x200C'] = ""; // ZWNJ (remove)
+            deva2Guru['\x200C'] = '\x200C'; // ZWNJ kept: after a virama it keeps the virama visible, with no conjunct (fsnow/cst#1206)
             deva2Guru['\x200D'] = ""; // ZWJ (remove)
         }
 

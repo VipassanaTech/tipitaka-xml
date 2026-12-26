@@ -160,7 +160,7 @@ namespace VRI.CSCD.Conversion
             dev2Telugu['\x096F'] = '\x0C6F';
 
             // zero-width joiners
-            dev2Telugu['\x200C'] = ""; // ZWNJ (ignore)
+            dev2Telugu['\x200C'] = '\x200C'; // ZWNJ kept: after a virama it keeps the virama visible, with no conjunct (fsnow/cst#1206)
             dev2Telugu['\x200D'] = ""; // ZWJ (ignore)
         }
 

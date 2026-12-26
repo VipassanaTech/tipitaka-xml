@@ -162,7 +162,7 @@ namespace VRI.CSCD.Conversion
             deva2Orya['\x096F'] = '\x0B6F';
 
             // The ZWJ in some conjuncts is for Devanagari presentation only
-            deva2Orya['\x200C'] = ""; // ZWNJ (remove)
+            deva2Orya['\x200C'] = '\x200C'; // ZWNJ kept: after a virama it keeps the virama visible, with no conjunct (fsnow/cst#1206)
             deva2Orya['\x200D'] = ""; // ZWJ (remove)
 
             // The dandas and the abbreviation sign stay Devanagari: Odia has none of its own.
