@@ -121,7 +121,7 @@ namespace VRI.CSCD.Conversion
             deva2Beng['\x0930'] = '\x09B0'; // ra
             deva2Beng['\x0932'] = '\x09B2'; // la
             deva2Beng['\x0933'] = "\x09B2\x09BC"; // l underdot a *** la with dot, there's no l underdot in Bengali***
-            deva2Beng['\x0935'] = "\x09F0"; // va *** Bengali ra with middle diagonal. Used for Assamese. ***
+            deva2Beng['\x0935'] = "\x09F1"; // va: the Assamese va; after most consonants it is the Bengali ba, see IsJoinedVa (fsnow/cst#1258)
             deva2Beng['\x0936'] = '\x09B6'; // sha (palatal)
             deva2Beng['\x0937'] = '\x09B7'; // sha (retroflex)
             deva2Beng['\x0938'] = '\x09B8'; // sa
@@ -156,7 +156,7 @@ namespace VRI.CSCD.Conversion
             deva2Beng['\x096E'] = '\x09EE';
             deva2Beng['\x096F'] = '\x09EF';
 
-            deva2Beng['\x200C'] = ""; // ZWNJ (remove)
+            deva2Beng['\x200C'] = '\x200C'; // ZWNJ kept: after a virama it keeps the virama visible, with no conjunct (fsnow/cst#1206)
             deva2Beng['\x200D'] = ""; // ZWJ (remove)
         }
 
@@ -192,6 +192,21 @@ namespace VRI.CSCD.Conversion
             sw.Close();
         }
 
+        // Whether a va written after these two Bengali characters joins the consonant before it, and so
+        // is written as ba (\x09AC), the Bengali form of tva, dva and sva. Elsewhere va is \x09F1.
+        // After ba and ma it stays \x09F1, to keep bva and mva apart from bba and mba.
+        // A real ba in that position is written with a ZWNJ, so that it is not read as va.
+        // As in CST Reader (fsnow/cst#1258). Before that va was \x09F0, the Assamese ra, which fonts
+        // join as they do the Bengali ra: tva looked like tra, and vha like rha.
+        private static bool IsJoinedVa(char consonant, char virama)
+        {
+            if (virama != '\x09CD' || consonant == '\x09AC' || consonant == '\x09AE')
+                return false;
+            return (consonant >= '\x0995' && consonant <= '\x09B9')
+                || consonant == '\x09BC'  // the dot of l underdot
+                || consonant == '\x09F1'; // va
+        }
+
         // more generalized, reusable conversion method:
         // no stylesheet modifications or capitalization
         public string Convert(string devStr)
@@ -199,7 +214,12 @@ namespace VRI.CSCD.Conversion
             StringBuilder sb = new StringBuilder();
             foreach (char c in devStr.ToCharArray())
             {
-                if (deva2Beng.ContainsKey(c))
+                bool joined = sb.Length >= 2 && IsJoinedVa(sb[sb.Length - 2], sb[sb.Length - 1]);
+                if (joined && c == '\x0935')
+                    sb.Append('\x09AC'); // va
+                else if (joined && c == '\x092C')
+                    sb.Append("\x200C\x09AC"); // ba, kept apart from va
+                else if (deva2Beng.ContainsKey(c))
                     sb.Append(deva2Beng[c]);
                 else
                     sb.Append(c);

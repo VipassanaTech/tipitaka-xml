@@ -211,6 +211,9 @@ namespace VRI.CSCD.Conversion
             // A visible halant (a virama with no consonant after it, skipping joiners) is the asat,
             // not the subscript-forming stacking virama. (fsnow/cst #1048)
             devStr = Regex.Replace(devStr, "\x094D(?![\x200C\x200D]*[\x0915-\x0939])", "\x103A");
+            // A virama followed by ZWNJ does not join: it is the asat before the next consonant, never the
+            // stacked form or kinzi, as the print has it (e0201n: nga, asat, ka). (fsnow/cst#1206)
+            devStr = devStr.Replace("\x094D\x200C", "\x103A");
 
             StringBuilder sb = new StringBuilder();
             foreach (char c in devStr.ToCharArray())
