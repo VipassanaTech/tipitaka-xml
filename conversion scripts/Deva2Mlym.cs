@@ -166,7 +166,7 @@ namespace VRI.CSCD.Conversion
             dev2Malayalam['\x096F'] = '\x0D6F';
 
             // zero-width joiners
-            dev2Malayalam['\x200C'] = ""; // ZWNJ (remove)
+            dev2Malayalam['\x200C'] = '\x200C'; // ZWNJ kept: after a virama it keeps the virama visible, with no conjunct (fsnow/cst#1206)
             dev2Malayalam['\x200D'] = ""; // ZWJ (remove)
         }
 
@@ -221,8 +221,9 @@ namespace VRI.CSCD.Conversion
             string mlym = sb.ToString();
 
             // e and o occur in two forms in Malayalam based on pronunciation.
-            // The short forms occur before double consonants
-            mlym = Regex.Replace(mlym, "([\u0D0F\u0D13\u0D47\u0D4B])([\u0D15-\u0D39]\u0D4D[\u0D15-\u0D39])",
+            // The short forms occur before double consonants, a ZWNJ inside one included: it only stops
+            // the conjunct glyph (fsnow/cst#1206)
+            mlym = Regex.Replace(mlym, "([\u0D0F\u0D13\u0D47\u0D4B])([\u0D15-\u0D39]\u0D4D\u200C?[\u0D15-\u0D39])",
                     new MatchEvaluator(ConvertEOChars), RegexOptions.Compiled);
 
             return mlym;

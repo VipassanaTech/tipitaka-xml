@@ -166,7 +166,7 @@ namespace VRI.CSCD.Conversion
             dev2Kannada['\x096F'] = '\x0CEF';
 
             // zero-width joiners
-            dev2Kannada['\x200C'] = ""; // ZWNJ (remove)
+            dev2Kannada['\x200C'] = '\x200C'; // ZWNJ kept: after a virama it keeps the virama visible, with no conjunct (fsnow/cst#1206)
             dev2Kannada['\x200D'] = ""; // ZWJ (remove)
         }
 

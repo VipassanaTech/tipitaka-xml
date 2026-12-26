@@ -200,6 +200,11 @@ namespace VRI.CSCD.Conversion
         // no stylesheet modifications, capitalization, etc.
         public string Convert(string devStr)
         {
+            // A source virama + ZWNJ keeps the al-lakuna visible even where Sinhala would join (before ya or ra,
+            // between two ka): a private-use marker after it blocks the joiner fixups below, and is then removed.
+            // (fsnow/cst#1206)
+            devStr = devStr.Replace("\x094D\x200C", "\x094D\xE000");
+
             StringBuilder sb = new StringBuilder();
             foreach (char c in devStr.ToCharArray())
             {
@@ -222,7 +227,7 @@ namespace VRI.CSCD.Conversion
             // change joiners between "kk"
             str = str.Replace("\x0D9A\x0DCA\x200C\x0D9A", "\x0D9A\x0DCA\x200D\x0D9A");
 
-            return str;
+            return str.Replace("\xE000", "");
         }
 
         public string ConvertDandas(string str)
