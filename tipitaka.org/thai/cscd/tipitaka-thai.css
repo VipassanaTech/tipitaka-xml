@@ -53,8 +53,5 @@ p {
 /* Gatha last line */
 .gathalast { font-size: 15pt; margin-bottom: 0.5cm; margin-left: 4em;}
 
-/* Centered gatha, every line but the last */
-.gathacentre { font-size: 15pt; margin-bottom: 0em; text-align: center;}
-
-/* Centered gatha last line */
-.gathacentrelast { font-size: 15pt; margin-bottom: 0.5cm; text-align: center;}
+/* Double-indented gatha last line */
+.gathacentrelast { font-size: 15pt; margin-bottom: 0.5cm; margin-left: 8em;}

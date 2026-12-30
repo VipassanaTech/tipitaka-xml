@@ -137,12 +137,6 @@
 </p>
 </xsl:template>
 
-<xsl:template match='p[@rend="gathacentre"]'>
-<p class="gathacentre">
-<xsl:apply-templates/>
-</p>
-</xsl:template>
-
 <xsl:template match='p[@rend="gathacentrelast"]'>
 <p class="gathacentrelast">
 <xsl:apply-templates/>
