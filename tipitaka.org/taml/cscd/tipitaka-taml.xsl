@@ -106,9 +106,6 @@ p {
 /* Gatha last line */
 .gathalast { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 4em;}
 
-/* Double-indented gatha, every line but the last */
-.gathacentre { font-size: 12pt; margin-bottom: 0em; margin-left: 8em;}
-
 /* Double-indented gatha last line */
 .gathacentrelast { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 8em;}
 </style>
@@ -298,12 +295,6 @@ p {
 
 <xsl:template match='p[@rend="gathalast"]'>
 <p class="gathalast">
-<xsl:apply-templates/>
-</p>
-</xsl:template>
-
-<xsl:template match='p[@rend="gathacentre"]'>
-<p class="gathacentre">
 <xsl:apply-templates/>
 </p>
 </xsl:template>
