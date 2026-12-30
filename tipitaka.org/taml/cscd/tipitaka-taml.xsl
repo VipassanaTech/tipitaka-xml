@@ -105,6 +105,9 @@ p {
 
 /* Gatha last line */
 .gathalast { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 4em;}
+
+/* Centered gatha last line */
+.gathacentrelast { font-size: 12pt; margin-bottom: 0.5cm; text-align: center;}
 </style>
 </head>
 <body>
@@ -292,6 +295,12 @@ p {
 
 <xsl:template match='p[@rend="gathalast"]'>
 <p class="gathalast">
+<xsl:apply-templates/>
+</p>
+</xsl:template>
+
+<xsl:template match='p[@rend="gathacentrelast"]'>
+<p class="gathacentrelast">
 <xsl:apply-templates/>
 </p>
 </xsl:template>

@@ -52,3 +52,6 @@ p {
 
 /* Gatha last line */
 .gathalast { font-size: 15pt; margin-bottom: 0.5cm; margin-left: 4em;}
+
+/* Centered gatha last line */
+.gathacentrelast { font-size: 15pt; margin-bottom: 0.5cm; text-align: center;}
