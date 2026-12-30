@@ -137,6 +137,12 @@
 </p>
 </xsl:template>
 
+<xsl:template match='p[@rend="gathacentrelast"]'>
+<p class="gathacentrelast">
+<xsl:apply-templates/>
+</p>
+</xsl:template>
+
   <xsl:template match="pb">
     <a>
       <xsl:attribute name="name">

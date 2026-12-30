@@ -142,6 +142,9 @@ body {
     /* Gatha last line */
     .gathalast { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 4em;}
 
+    /* Centered gatha last line */
+    .gathacentrelast { font-size: 12pt; margin-bottom: 0.5cm; text-align: center;}
+
 
     /*------ Style substitutions ------*/
 
@@ -176,6 +179,8 @@ body {
     p[rend="gatha3"] { font-size: 12pt; margin-bottom: 0em; margin-left: 4em;}
 
     p[rend="gathalast"] { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 4em;}
+
+    p[rend="gathacentrelast"] { font-size: 12pt; margin-bottom: 0.5cm; text-align: center;}
 
 /* Media query for print */
 @media print {
