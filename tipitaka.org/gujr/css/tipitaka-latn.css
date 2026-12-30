@@ -147,11 +147,11 @@ body {
     /* Gatha last line */
     .gathalast { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 4em;}
 
-    /* Centered gatha, every line but the last */
-    .gathacentre { font-size: 12pt; margin-bottom: 0em; text-align: center;}
+    /* Double-indented gatha, every line but the last */
+    .gathacentre { font-size: 12pt; margin-bottom: 0em; margin-left: 8em;}
 
-    /* Centered gatha last line */
-    .gathacentrelast { font-size: 12pt; margin-bottom: 0.5cm; text-align: center;}
+    /* Double-indented gatha last line */
+    .gathacentrelast { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 8em;}
 
 
     /*------ Style substitutions ------*/
@@ -188,9 +188,9 @@ body {
 
     p[rend="gathalast"] { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 4em;}
 
-    p[rend="gathacentre"] { font-size: 12pt; margin-bottom: 0em; text-align: center;}
+    p[rend="gathacentre"] { font-size: 12pt; margin-bottom: 0em; margin-left: 8em;}
 
-    p[rend="gathacentrelast"] { font-size: 12pt; margin-bottom: 0.5cm; text-align: center;}
+    p[rend="gathacentrelast"] { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 8em;}
 
 /* Media query for print */
 @media print {
