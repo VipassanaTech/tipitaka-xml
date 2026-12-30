@@ -148,6 +148,9 @@ body {
     /* Gatha last line */
     .gathalast { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 4.4em;}
 
+    /* Centered gatha, every line but the last */
+    .gathacentre { font-size: 12pt; margin-bottom: 0em; text-align: center;}
+
     /* Centered gatha last line */
     .gathacentrelast { font-size: 12pt; margin-bottom: 0.5cm; text-align: center;}
 
@@ -185,6 +188,8 @@ body {
     p[rend="gatha3"] { font-size: 12pt; margin-bottom: 0em; margin-left: 4.4em;}
 
     p[rend="gathalast"] { font-size: 12pt; margin-bottom: 0.5cm; margin-left: 4.4em;}
+
+    p[rend="gathacentre"] { font-size: 12pt; margin-bottom: 0em; text-align: center;}
 
     p[rend="gathacentrelast"] { font-size: 12pt; margin-bottom: 0.5cm; text-align: center;}
 
